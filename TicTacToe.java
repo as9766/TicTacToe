@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public class TicTacToe {
 
     static char[][] board = {
@@ -7,11 +9,19 @@ public class TicTacToe {
     };
 
     public static void main(String[] args) {
-        placeMove(1, 1, 'X');
-        System.out.println(board[1][1]);
+        computerMove();
     }
 
-    static void placeMove(int row, int col, char symbol) {
-        board[row][col] = symbol;
+    static void computerMove() {
+        Random r = new Random();
+        while (true) {
+            int slot = r.nextInt(9) + 1;
+            int row = (slot - 1) / 3;
+            int col = (slot - 1) % 3;
+            if (board[row][col] == ' ') {
+                board[row][col] = 'O';
+                break;
+            }
+        }
     }
 }
