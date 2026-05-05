@@ -7,14 +7,11 @@ public class TicTacToe {
     };
 
     public static void main(String[] args) {
-        int row = 1;
-        int col = 1;
-        System.out.println(isValidMove(row, col));
+        placeMove(1, 1, 'X');
+        System.out.println(board[1][1]);
     }
 
-    static boolean isValidMove(int row, int col) {
-        if (row < 0 || row > 2 || col < 0 || col > 2) return false;
-        if (board[row][col] != ' ') return false;
-        return true;
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
