@@ -1,14 +1,20 @@
 public class TicTacToe {
 
+    static char[][] board = {
+            {' ', ' ', ' '},
+            {' ', ' ', ' '},
+            {' ', ' ', ' '}
+    };
+
     public static void main(String[] args) {
-        int slot = 5;
-        int[] pos = getRowCol(slot);
-        System.out.println(pos[0] + " " + pos[1]);
+        int row = 1;
+        int col = 1;
+        System.out.println(isValidMove(row, col));
     }
 
-    static int[] getRowCol(int slot) {
-        int row = (slot - 1) / 3;
-        int col = (slot - 1) % 3;
-        return new int[]{row, col};
+    static boolean isValidMove(int row, int col) {
+        if (row < 0 || row > 2 || col < 0 || col > 2) return false;
+        if (board[row][col] != ' ') return false;
+        return true;
     }
 }
